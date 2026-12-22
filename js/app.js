@@ -19,22 +19,10 @@ import { photosPage } from "./pages/photos.js";
 import { mapPage } from "./pages/map.js";
 import { adminPage } from "./pages/admin.js";
 import { loginPage } from "./pages/login.js";
-import { adventurePage } from "./pages/adventure.js";
-import { adventureMissionPage } from "./pages/adventure-mission.js";
-import { adventureDiscoveryPage } from "./pages/adventure-discovery.js";
-import { adventureScriptPage } from "./pages/adventure-script.js";
-import {
-  adventureMapPage, adventureChapterPage, adventureModulePage,
-} from "./pages/adventure-journey.js";
-import {
-  adventureCodexPage, adventureBadgesPage, adventureStoryPage,
-} from "./pages/adventure-more.js";
-import { bindSpeechLifecycle } from "./quest/speech.js";
 
 const NAV = [
   ["/", "Home"],
   ["/before", "Itinerary"],
-  ["/adventure", "Quest"],
   ["/food", "Food"],
   ["/photos", "Photos"],
   ["/map", "Map"],
@@ -123,21 +111,17 @@ function afterRender(path) {
   }
 
   if (!signedIn) {
-    document.documentElement.removeAttribute("data-quest");
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = "#BC002D";
     syncHeaderHeight();
     return;
   }
 
-  const onQuest = path.startsWith("/adventure");
-  document.documentElement.toggleAttribute("data-quest", onQuest);
-
   const legId = chromeLeg(path);
   document.documentElement.dataset.leg = legId;
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  const colour = onHome || onQuest ? "#BC002D" : washHex(store.getLeg(legId).colour);
+  const colour = onHome ? "#BC002D" : washHex(store.getLeg(legId).colour);
   if (meta) meta.content = colour;
 
   syncHeaderHeight();
@@ -152,16 +136,6 @@ function registerPages() {
   router.route("/photos", photosPage);
   router.route("/map", mapPage);
   router.route("/admin", adminPage);
-  router.route("/adventure", adventurePage);
-  router.route("/adventure/map", adventureMapPage);
-  router.route("/adventure/map/:chapterId/:moduleId", adventureModulePage);
-  router.route("/adventure/map/:chapterId", adventureChapterPage);
-  router.route("/adventure/codex", adventureCodexPage);
-  router.route("/adventure/badges", adventureBadgesPage);
-  router.route("/adventure/story", adventureStoryPage);
-  router.route("/adventure/mission/:id", adventureMissionPage);
-  router.route("/adventure/discovery/:id", adventureDiscoveryPage);
-  router.route("/adventure/script", adventureScriptPage);
 
   router.setNotFound(
     (path) => `<div class="page">
@@ -193,7 +167,6 @@ async function boot() {
   window.addEventListener("resize", syncHeaderHeight);
 
   registerPages();
-  bindSpeechLifecycle();
   router.start(document.getElementById("app"), { afterRender });
 }
 
@@ -219,7 +192,7 @@ function registerShellWorker() {
   // Query string plus updateViaCache none: an old worker that cache-firsts
   // /sw.js will miss this URL and actually download the new file.
   navigator.serviceWorker
-    .register("sw.js?v=43", { updateViaCache: "none" })
+    .register("sw.js?v=44", { updateViaCache: "none" })
     .catch(() => {
       /* offline support is a bonus, never a requirement */
     });

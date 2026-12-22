@@ -18,7 +18,6 @@ import { adminForms, photoBatchMarkup } from "./admin-forms.js";
 import { bindAlbumLibrary, refreshAlbumLibrary } from "./admin-album.js";
 import { bindAdminPlan } from "./admin-plan.js";
 import { loginPage } from "./login.js";
-import { resetQuestState } from "../quest/reset.js";
 import { uploadPhotoFiles } from "../components/photo-upload.js";
 
 export async function adminPage() {
@@ -230,15 +229,4 @@ function bindAdmin(root) {
 
   bindAdminPlan(root, selectedDay);
   bindAlbumLibrary(root);
-
-  pick("[data-reset-quest]").addEventListener("click", async () => {
-    const status = pick("[data-reset-status]");
-    const ok =
-      window.confirm("This clears Quest progress on this phone. If you are signed in as the facilitator it also clears the shared copy. It cannot be undone.") &&
-      window.confirm("Really start the Quest over?");
-    if (!ok) return;
-    status.textContent = "Clearing…";
-    await resetQuestState();
-    status.textContent = "Quest progress cleared on this phone.";
-  });
 }
