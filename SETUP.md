@@ -81,15 +81,6 @@ whole:
 4. `supabase/04_seed.sql` — the four people and the 24 days
 5. `supabase/06_media_place.sql` — place names on photos (safe if already applied)
 
-Quest Game uses a fifth file, `supabase/05_quest.sql`. Run it when you
-want shared Quest progress across phones. It adds Quest-only tables and
-does not change the journal. Safe to re-run. Shared rows are readable
-and writable only after the family viewer (or admin) is signed in.
-Anonymous visitors cannot read or wipe them. A facilitator reset of the
-shared copy requires the admin account in `app_admins`. Until this file
-has been run, or until `js/config.js` has the two keys, or until someone
-is signed in, Quest progress stays on each phone.
-
 If you later change `data/itinerary.json`, regenerate the last one:
 
 ```bash
@@ -128,7 +119,7 @@ October. Being asked to log in again on day nine is what kills a family site.
 
 The gate login above is the website password. It is not a Supabase user.
 After someone signs in, the public anon key still reads and posts the
-album. Quest shared rows stay locked to a real Supabase session.
+album.
 
 **Project Settings, API**, copy the two values into `js/config.js`:
 

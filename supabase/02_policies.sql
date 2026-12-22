@@ -4,8 +4,7 @@
 -- The website gate login is a browser password, not a Supabase user.
 -- Journal read and insert stay open to anon so the album still works
 -- after that gate. Update and delete of journal rows still go through
--- is_admin() for signed-in facilitators. Quest tables stay locked to
--- a real family session (see 05_quest.sql).
+-- is_admin() for signed-in facilitators.
 --
 -- The GitHub repo is private and the site is noindex.
 
